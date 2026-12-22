@@ -43,6 +43,7 @@ test('rutas dibuja texto largo completo y números a color', () => {
   const [pagina] = prepararPaginasRuta(['Ana'], { Ana: { menos24: { count: 2 }, total: { count: 2 } } }, () => ruta)
   dibujarPaginaRuta(canvas, pagina, { generado: 'Prueba' })
   assert.equal(canvas.width, 1940)
+  assert.equal(canvas.textos.at(-1).texto, 'Rutas del reporte cargado')
   assert.equal(canvas.textos.filter(t => t.color === '#075985').map(t => t.texto).join('').replace(/\s/g, ''), ruta.replace(/\s/g, ''))
   assert.ok(canvas.textos.some(t => t.texto === '2' && t.color === '#047857'))
 })

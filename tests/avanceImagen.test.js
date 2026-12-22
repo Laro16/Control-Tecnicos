@@ -58,6 +58,7 @@ test('dibuja sin depender del ancho de pantalla y conserva nombres largos', () =
   assert.equal(canvas.width, 1040)
   assert.ok(canvas.height > 592)
   assert.ok(textos.includes('Total del período: 9 finalizados'))
+  assert.equal(textos.at(-1), 'Control de productividad')
   const comienzo = textos.indexOf('TOTAL') + 1
   const lineas = textos.slice(comienzo, comienzo + 2)
   assert.equal(lineas.join('').replace(/\s/g, ''), nombre.replace(/\s/g, ''))
